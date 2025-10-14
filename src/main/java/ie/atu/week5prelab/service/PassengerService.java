@@ -26,7 +26,7 @@ public class PassengerService {
 
     public Passenger create(Passenger p){
         if(findById(p.getPassengerID()).isPresent()){
-            throw new IllegalStateException("Passenger ID already exists");
+            throw new IllegalArgumentException("Passenger ID already exists");
         }
         store.add(p);
         return p;
