@@ -54,4 +54,15 @@ public class PassengerController {
                 .created(URI.create("/api/passengers/" + created.getPassengerID()))
                 .body(created);
     }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Passenger> delete(@Valid @PathVariable String id) {
+        Optional<Passenger> maybe = service.findById(id);
+        if(maybe.isPresent()) {
+            Passenger deleted  = service.delete(maybe.get());
+            return ResponseEntity.ok(deleted);
+        }
+        else {
+            return ResponseEntity.notFound().build();
+        }
+    }
 }

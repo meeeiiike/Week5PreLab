@@ -32,6 +32,15 @@ public class PassengerService {
         return p;
     }
 
+    public Passenger delete(Passenger p){
+        if(findById(p.getPassengerID()).isPresent()){
+            store.remove(p);
+            return p;
+        }
+
+        throw new IllegalArgumentException("Passenger ID already exists");
+    }
+
     public Passenger update(Passenger p){
         Optional<Passenger> found = findById(p.getPassengerID());
         if(found.isEmpty()){
