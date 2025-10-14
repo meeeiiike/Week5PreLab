@@ -33,11 +33,19 @@ public class PassengerService {
     }
 
     public Passenger update(Passenger p){
-        if(findById(p.getPassengerID()).isEmpty()){
+        Optional<Passenger> found = findById(p.getPassengerID());
+        if(found.isEmpty()){
             throw new IllegalArgumentException("ID Doesnt Exist");
         }
-        p.setName(p.getName());
-        p.setEmail(p.getEmail());
-        return p;
+        Passenger updated = found.get();
+        updated.setName(p.getName());
+        updated.setEmail(p.getEmail());
+        return updated;
+        // OpenAI ChatGPT used to debug this method. i was setting the values and
+        // overwriting the Passenger p object and not actually updating anything
+        // now instead we create an Optional instance of a passenger based on the
+        // id. eg finds passenger by id and assigns to new object -> found.
+        // Then another instance of Passenger is created, assigned the found object
+        // and is used to pass the updated values!
     }
 }
