@@ -31,4 +31,13 @@ public class PassengerService {
         store.add(p);
         return p;
     }
+
+    public Passenger update(Passenger p){
+        if(findById(p.getPassengerID()).isEmpty()){
+            throw new IllegalArgumentException("ID Doesnt Exist");
+        }
+        p.setName(p.getName());
+        p.setEmail(p.getEmail());
+        return p;
+    }
 }

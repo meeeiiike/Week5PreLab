@@ -35,6 +35,17 @@ public class PassengerController {
             return ResponseEntity.notFound().build();
         }
     }
+    @PutMapping("/{id}")
+    public ResponseEntity<Passenger> update(@Valid @RequestBody Passenger p, @PathVariable String id) {
+        Optional<Passenger> maybe = service.findById(id);
+        if(maybe.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        else{
+            Passenger updated = service.update(p);
+            return ResponseEntity.ok(updated);
+        }
+    }
 
     @PostMapping
     public ResponseEntity<Passenger> create(@Valid @RequestBody Passenger p) {
